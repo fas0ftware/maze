@@ -4,16 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Secure Portal</title>
+  <meta name="color-scheme" content="light dark">
   <style>
-    body { font-family: system-ui, sans-serif; background: #f2f3f5; margin: 0; }
-    main { max-width: 360px; margin: 10vh auto; background: #fff; padding: 2rem;
-           border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-    h1 { font-size: 1.25rem; margin-top: 0; }
-    label { display: block; margin: .75rem 0 .25rem; font-size: .9rem; }
-    input { width: 100%; padding: .5rem; box-sizing: border-box; }
-    button { margin-top: 1rem; width: 100%; padding: .6rem; }
-    .msg { padding: .5rem; border-radius: 4px; background: #eef; margin-bottom: 1rem; }
-    .meta { font-size: .8rem; color: #666; margin-top: 1rem; }
+    /* Black, white and grey; follows the system light/dark setting (the CSP allows no script). */
+    :root { --bg: #ffffff; --surface: #f5f5f5; --text: #000000; --muted: #4a4a4a; --border: #d4d4d4;
+            --sans: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #000000; --surface: #0e0e0e; --text: #ffffff; --muted: #b5b5b5; --border: #2e2e2e; }
+    }
+    body { font: 15px/1.5 var(--sans); background: var(--bg); color: var(--text); margin: 0; }
+    main { max-width: 360px; margin: 10vh auto; background: var(--surface); padding: 2rem;
+           border: 1px solid var(--border); border-radius: 16px; }
+    h1 { font-size: 1.75rem; font-weight: 700; margin-top: 0; }
+    label { display: block; margin: .9rem 0 .35rem; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    input { width: 100%; padding: .6rem .75rem; box-sizing: border-box; font: inherit; color: var(--text); background: var(--bg);
+            border: 1px solid var(--border); border-radius: 10px; }
+    input:focus { outline: 2px solid var(--text); outline-offset: 1px; }
+    button { margin-top: 1.2rem; width: 100%; padding: .7rem; font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .08em;
+             background: var(--text); color: var(--bg); border: 1px solid var(--text); border-radius: 999px; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    .msg { padding: .6rem .8rem; border-radius: 10px; border: 2px solid var(--text); font-weight: 500; margin-bottom: 1rem; }
+    .meta { font: .72rem var(--mono); color: var(--muted); margin-top: 1rem; text-transform: uppercase; letter-spacing: .08em; }
+    a { color: var(--text); }
   </style>
 </head>
 <body>

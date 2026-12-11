@@ -277,19 +277,26 @@ def render_html(summ: dict, attackers: list[Attacker], top: int) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minator report</title>
 <style>
-:root{{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#d29922}}
-body{{margin:0;padding:28px;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}}
-h1{{margin:0;font-size:24px;letter-spacing:.04em}} h2{{font-size:13px;text-transform:uppercase;color:var(--muted);letter-spacing:.08em}}
-.muted{{color:var(--muted)}} .mono{{font-family:ui-monospace,monospace}} .small{{font-size:12px}}
-.cards{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}}
-.card,.panel{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}}
-.big{{font-size:28px;font-weight:700}} .grid{{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}}
+:root{{color-scheme:light dark;--bg:#fff;--panel:#f5f5f5;--line:#d4d4d4;--text:#000;--muted:#4a4a4a;--g2:#9e9e9e;
+--sans:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#000;--panel:#0e0e0e;--line:#2e2e2e;--text:#fff;--muted:#b5b5b5;--g2:#6b6b6b}}}}
+/* black, white and grey only; threat levels differ by fill, border and weight, and always carry their name */
+body{{margin:0;padding:32px;background:var(--bg);color:var(--text);font:14px/1.55 var(--sans)}}
+h1{{margin:0 0 4px;font-size:32px;font-weight:700;letter-spacing:-.01em}} h2{{margin:0 0 10px;font:500 11px var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.1em}}
+.muted{{color:var(--muted)}} .mono{{font-family:var(--mono)}} .small{{font-size:12px}} code{{font-family:var(--mono)}}
+.cards{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}}
+.card,.panel{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}}
+.card .muted{{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em}}
+.big{{font-size:30px;font-weight:700}} .grid{{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}}
+@media (max-width:760px){{body{{padding:18px}} .cards{{grid-template-columns:1fr 1fr}} .grid{{grid-template-columns:1fr}} .panel{{overflow-x:auto}}}}
 table{{width:100%;border-collapse:collapse;margin-top:12px}} th,td{{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}}
-th{{color:var(--muted);font-size:12px;text-transform:uppercase}}
-.tag{{display:inline-block;margin:0 4px 4px 0;padding:1px 8px;border-radius:10px;background:#21262d;font-size:12px}}
-.tag.crit{{background:#5a1e1e;color:#ff7b72}} .lvl{{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}}
-.low{{background:#1f2d22;color:#3fb950}} .medium{{background:#3a2e12;color:#d29922}} .high{{background:#3d1d1d;color:#f85149}} .critical{{background:#f85149;color:#fff}}
-.bars rect{{fill:var(--accent)}} .axis{{fill:var(--muted);font-size:11px}} ul{{margin:0;padding-left:18px}}
+th{{color:var(--muted);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}}
+.tag{{display:inline-block;margin:0 4px 4px 0;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font:11px var(--mono)}}
+.tag.crit{{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}} .tag.crit::before{{content:"!! "}}
+.lvl{{display:inline-block;padding:1px 9px;border-radius:999px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line)}}
+.low{{color:var(--muted)}} .medium{{border:1px dashed var(--text)}} .high{{border:2px solid var(--text);font-weight:700}} .high::before{{content:"! "}}
+.critical{{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}} .critical::before{{content:"!! "}}
+.bars rect{{fill:var(--g2)}} .axis{{fill:var(--muted);font:11px var(--mono)}} ul{{margin:0;padding-left:18px}}
 </style></head><body>
 <h1>MINATOR <span class="muted">· Maze attacker report</span></h1>
 <div class="muted">{e(when(summ['first']))} – {e(when(summ['last']))} · passive report, no attacker system was contacted</div>
